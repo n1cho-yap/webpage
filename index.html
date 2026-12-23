@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicholas Yap — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset & Base Styles */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0b192c;
+      background-image: linear-gradient(rgba(11, 25, 44, 0.45), rgba(11, 25, 44, 0.65)),
+        url('blue-smoky-art-abstract-background_53876-108417.avif');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #f8fafc;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Hero Section Container */
+    .hero {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 64px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+    }
+
+    /* Left Side: Text Content */
+    .hero-content {
+      flex: 1;
+      max-width: 560px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(249, 212, 35, 0.18);
+      color: #f9d423;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(249, 212, 35, 0.5);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-title {
+      font-size: 54px; /* Within 48-56px */
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Typewriter Subtitle */
+    .hero-subtitle {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+      min-height: 2.5rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .typewriter-text {
+      color: #f9d423;
+    }
+
+    /* Blinking Cursor Animation */
+    .cursor {
+      display: inline-block;
+      color: #f9d423;
+      font-weight: 400;
+      margin-left: 2px;
+      animation: blink 0.75s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .hero-intro {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 500px;
+    }
+
+    /* Social Media Icons Row */
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .social-link:hover {
+      background-color: #f9d423;
+      border-color: #f9d423;
+      color: #1a1a2e;
+      transform: translateY(-3px);
+    }
+
+    /* Buttons */
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: #f9d423;
+      color: #1a1a2e;
+      border: 2px solid #f9d423;
+    }
+
+    .btn-primary:hover {
+      background-color: #e8c417;
+      border-color: #e8c417;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(249, 212, 35, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background-color: #ffffff;
+      color: #1a1a2e;
+      transform: translateY(-2px);
+    }
+
+    /* Right Side: Avatar & Decorative Elements */
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Outer Dashed Circle */
+    .decor-ring-outer {
+      position: absolute;
+      inset: 0;
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+    }
+
+    /* Inner Accent Ring */
+    .decor-ring-inner {
+      position: absolute;
+      inset: 18px;
+      border: 2px dashed #f9d423;
+      border-radius: 50%;
+    }
+
+    /* Main Circular Avatar */
+    .avatar-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background-color: #f9d423;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Decorative Floating Icons */
+    .decor-icon {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background-color: rgba(26, 26, 46, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      z-index: 3;
+    }
+
+    .decor-icon--top-right {
+      top: 22px;
+      right: 18px;
+    }
+
+    .decor-icon--bottom-left {
+      bottom: 24px;
+      left: 16px;
+    }
+
+    .decor-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .decor-dot--top-left {
+      top: 48px;
+      left: 34px;
+    }
+
+    .decor-dot--bottom-right {
+      bottom: 52px;
+      right: 36px;
+      background-color: #f9d423;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 80px 24px 100px;
+    }
+
+    .section-heading {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 36px;
+      position: relative;
+      display: inline-block;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 56px;
+      height: 4px;
+      background-color: #f9d423;
+      border-radius: 2px;
+    }
+
+    /* CSS Grid: 3 cols desktop, 2 tablet, 1 mobile */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Single Project Card */
+    .project-card {
+      position: relative;
+      height: 280px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      background-color: #1a1a2e;
+    }
+
+    .project-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.45s ease;
+    }
+
+    .project-bg--film {
+      background: linear-gradient(135deg, #2b2d42 0%, #5c4d7d 50%, #f9d423 100%);
+    }
+
+    .project-card:hover .project-bg {
+      transform: scale(1.08);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(11, 25, 44, 0.94) 0%,
+        rgba(11, 25, 44, 0.45) 55%,
+        rgba(11, 25, 44, 0.1) 100%
+      );
+      pointer-events: none;
+    }
+
+    .project-link-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(250, 250, 250, 0.95);
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-link-btn:hover {
+      background-color: #f9d423;
+      transform: scale(1.08);
+    }
+
+    .project-content {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      color: #fafafa;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.925rem;
+      color: rgba(250, 250, 250, 0.88);
+      margin-bottom: 12px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(249, 212, 35, 0.22);
+      color: #f9d423;
+      border: 1px solid rgba(249, 212, 35, 0.5);
+    }
+
+    /* Responsive: Tablet Layout */
+    @media (max-width: 960px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Responsive: Mobile Layout */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        min-height: auto;
+        padding: 48px 20px;
+        gap: 40px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
+      .hero-title {
+        font-size: 40px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.35rem;
+        justify-content: center;
+      }
+
+      .hero-intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .social-links,
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .avatar-wrapper {
+        width: 280px;
+        height: 280px;
+      }
+
+      .avatar-circle {
+        width: 210px;
+        height: 210px;
+      }
+
+      .decor-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .projects-section {
+        padding: 56px 20px 80px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Left Side: Text Content -->
+    <div class="hero-content">
+      <div class="badge">👋 Welcome to my portfolio</div>
+      <h1 class="hero-title">Hi, I'm Nicholas Yap</h1>
+
+      <!-- Typewriter Role Line -->
+      <h2 class="hero-subtitle">
+        I'm a <span id="typewriter" class="typewriter-text"></span><span class="cursor" aria-hidden="true">|</span>
+      </h2>
+
+      <!-- Short Intro -->
+      <p class="hero-intro">
+        Student at OCU passionate about photography, framing direction, and crafting cinematic videos in DaVinci Resolve. — <em>About You - The 1975</em>
+      </p>
+
+      <!-- Social Links Row (Replace # with your actual links) -->
+      <div class="social-links" aria-label="Social media links">
+        <a href="#" class="social-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+          </svg>
+        </a>
+        <a href="mailto:hello@example.com" class="social-link" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 12l8-5.99V6H4zm0 2.24V18h16V8.24l-7.4 5.55a1 1 0 0 1-1.2 0L4 8.24z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Contact Me</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+
+    <!-- Right Side: Avatar & Decorations -->
+    <div class="hero-visual">
+      <div class="avatar-wrapper">
+        <div class="decor-ring-outer" aria-hidden="true"></div>
+        <div class="decor-ring-inner" aria-hidden="true"></div>
+
+        <div class="avatar-circle">
+          <img src="me.png" alt="Nicholas Yap" />
+        </div>
+
+        <!-- Small Decorative Elements -->
+        <div class="decor-icon decor-icon--top-right" aria-hidden="true">✨</div>
+        <div class="decor-icon decor-icon--bottom-left" aria-hidden="true">📷</div>
+        <div class="decor-dot decor-dot--top-left" aria-hidden="true"></div>
+        <div class="decor-dot decor-dot--bottom-right" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <h2 class="section-heading">My Projects</h2>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div class="project-bg project-bg--film" aria-hidden="true"></div>
+        <div class="project-overlay" aria-hidden="true"></div>
+
+        <!-- Replace # with the project's URL later -->
+        <a
+          href="#"
+          class="project-link-btn"
+          aria-label="View project: i'm making a film"
+          title="View project"
+        >
+          ↗
+        </a>
+
+        <div class="project-content">
+          <h3 class="project-title">i'm making a film</h3>
+          <p class="project-desc">A short film project focused on framing, storytelling, and video editing.</p>
+          <div class="project-tags">
+            <span class="project-tag">Videography</span>
+            <span class="project-tag">DaVinci Resolve</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Typewriter JavaScript -->
+  <script>
+    const roles = [ 'Billionaire', 'Editor', 'Videographer'];
+    const typewriterEl = document.getElementById('typewriter');
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    const typingSpeed = 100;   // 打字速度 (ms)
+    const deletingSpeed = 60;  // 刪除速度 (ms)
+    const pauseDuration = 2000; // 完整顯示後停留 2 秒 (ms)
+    const nextWordDelay = 400;  // 切換下一個字詞前的短暫停頓 (ms)
+
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
+
+      if (!isDeleting) {
+        // 逐字打出
+        typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentRole.length) {
+          // 停留 2 秒後開始刪除
+          isDeleting = true;
+          setTimeout(typeEffect, pauseDuration);
+          return;
+        }
+        setTimeout(typeEffect, typingSpeed);
+      } else {
+        // 逐字刪除
+        typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          // 切換到下一個身份並無限循環
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(typeEffect, nextWordDelay);
+          return;
+        }
+        setTimeout(typeEffect, deletingSpeed);
+      }
+    }
+
+    typeEffect();
+  </script>
+</body>
+</html>
